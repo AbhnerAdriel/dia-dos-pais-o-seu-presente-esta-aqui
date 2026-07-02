@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1f4fa5" />
+    <meta
+      name="description"
+      content="Dia dos Pais - O seu presente está aqui. Página única com vídeo MP4 em tela cheia como background, sem controles visíveis, com áudio e finalizado no último frame."
+    />
+    <title>Dia dos Pais - O seu presente está aqui</title>
+  </head>
+  <body>
+    <div class="app is-loading is-awaiting-interaction" data-app style="background-color: #1f4fa5;">
+      <div class="poster-placeholder" aria-hidden="true"></div>
+
+      <video
+        class="ambient-video"
+        data-ambient-video
+        muted
+        playsinline
+        webkit-playsinline
+        preload="auto"
+        poster="/images/video-poster.jpg"
+        disablepictureinpicture
+        disableremoteplayback
+        controlslist="nodownload nofullscreen noremoteplayback"
+        aria-hidden="true"
+        tabindex="-1"
+      >
+        <source src="/videos/dia-dos-pais.mp4" type="video/mp4" />
+      </video>
+
+      <video
+        class="background-video"
+        data-background-video
+        playsinline
+        webkit-playsinline
+        preload="auto"
+        poster="/images/video-poster.jpg"
+        disablepictureinpicture
+        disableremoteplayback
+        controlslist="nodownload nofullscreen noremoteplayback"
+        aria-label="Vídeo de fundo Dia dos Pais - O seu presente está aqui"
+      >
+        <source src="/videos/dia-dos-pais.mp4" type="video/mp4" />
+      </video>
+
+      <div class="click-overlay" data-click-overlay role="button" aria-label="Toque ou clique para iniciar o vídeo com som" tabindex="0">
+        <img
+          class="click-indicator"
+          src="/images/click-indicator.gif"
+          alt=""
+          aria-hidden="true"
+          draggable="false"
+        />
+      </div>
+
+      <div class="freeze-frame" data-freeze-frame aria-hidden="true"></div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

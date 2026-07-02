@@ -1,0 +1,182 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-width: 100%;
+  height: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #1f4fa5;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+.app {
+  --video-blue: #1f4fa5;
+  --video-blue-dark: #102b69;
+  --video-blue-soft: #2a6fca;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  min-width: 100vw;
+  height: 100vh;
+  height: 100svh;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 50% 25%, rgba(68, 132, 219, 0.65), transparent 38%),
+    linear-gradient(180deg, var(--video-blue-soft) 0%, var(--video-blue) 44%, var(--video-blue-dark) 100%);
+}
+
+.poster-placeholder {
+  position: absolute;
+  inset: -36px;
+  z-index: 0;
+  background:
+    linear-gradient(180deg, rgba(16, 43, 105, 0.08), rgba(16, 43, 105, 0.32)),
+    url('/images/video-poster.jpg') center center / cover no-repeat,
+    linear-gradient(180deg, var(--video-blue-soft) 0%, var(--video-blue) 48%, var(--video-blue-dark) 100%);
+  filter: blur(18px) saturate(1.08);
+  transform: scale(1.05);
+  opacity: 1;
+  transition: opacity 420ms ease;
+  pointer-events: none;
+}
+
+.background-video,
+.ambient-video,
+.freeze-frame,
+.click-overlay {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.background-video {
+  z-index: 2;
+  object-fit: cover;
+  object-position: center center;
+  background: transparent;
+  pointer-events: none;
+}
+
+.ambient-video {
+  z-index: 1;
+  object-fit: cover;
+  object-position: center center;
+  filter: blur(24px) saturate(1.16) brightness(0.9);
+  transform: scale(1.08);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.click-overlay {
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  cursor: pointer;
+  transition: opacity 180ms ease, visibility 180ms ease;
+}
+
+.click-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.click-indicator {
+  width: min(34vw, 140px);
+  max-width: 140px;
+  min-width: 92px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 10px 18px rgba(10, 27, 76, 0.3));
+  pointer-events: none;
+}
+
+.freeze-frame {
+  z-index: 3;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.freeze-frame.is-visible {
+  opacity: 1;
+}
+
+.app.is-playing .poster-placeholder,
+.app.video-ended .poster-placeholder {
+  opacity: 0;
+}
+
+/* Impede qualquer UI nativa do vídeo em navegadores WebKit/Chromium. */
+.background-video::-webkit-media-controls,
+.background-video::-webkit-media-controls-panel,
+.background-video::-webkit-media-controls-play-button,
+.background-video::-webkit-media-controls-start-playback-button,
+.background-video::-webkit-media-controls-timeline,
+.background-video::-webkit-media-controls-current-time-display,
+.background-video::-webkit-media-controls-time-remaining-display,
+.background-video::-webkit-media-controls-mute-button,
+.background-video::-webkit-media-controls-volume-slider,
+.background-video::-webkit-media-controls-fullscreen-button,
+.ambient-video::-webkit-media-controls,
+.ambient-video::-webkit-media-controls-panel,
+.ambient-video::-webkit-media-controls-play-button,
+.ambient-video::-webkit-media-controls-start-playback-button,
+.ambient-video::-webkit-media-controls-timeline,
+.ambient-video::-webkit-media-controls-current-time-display,
+.ambient-video::-webkit-media-controls-time-remaining-display,
+.ambient-video::-webkit-media-controls-mute-button,
+.ambient-video::-webkit-media-controls-volume-slider,
+.ambient-video::-webkit-media-controls-fullscreen-button {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  -webkit-appearance: none !important;
+}
+
+/* Ajuste específico para telas horizontais: mostra o vídeo inteiro, sem cortar a arte vertical. */
+@media (min-width: 768px) and (min-aspect-ratio: 4 / 3) {
+  .ambient-video {
+    opacity: 0.82;
+  }
+
+  .background-video {
+    object-fit: contain;
+  }
+
+  .freeze-frame {
+    background-size: contain;
+  }
+
+  .click-indicator {
+    width: min(14vw, 160px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster-placeholder,
+  .click-overlay {
+    transition: none;
+  }
+}
